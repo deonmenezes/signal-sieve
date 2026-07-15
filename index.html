@@ -12,8 +12,7 @@
   <body>
     <header class="site-header">
       <a class="brand" href="/" aria-label="Signal Sieve home">
-        <span class="brand-mark" aria-hidden="true">⌁</span>
-        <span>Signal Sieve</span>
+        <span class="brand-mark" aria-hidden="true">⌁</span><span>Signal Sieve</span>
       </a>
       <span class="privacy-chip"><span aria-hidden="true">●</span> Runs locally</span>
     </header>
@@ -27,11 +26,12 @@
 
       <section class="workspace" aria-label="Context planner">
         <div class="input-panel panel">
-          <div class="panel-heading">
-            <div><span class="step">01</span><h2>Frame the task</h2></div>
-          </div>
+          <div class="panel-heading"><div><span class="step">01</span><h2>Frame the task</h2></div></div>
           <label for="task">What should the AI do?</label>
-          <input id="task" type="text" placeholder="e.g. Diagnose the checkout timeout" autocomplete="off" />
+          <div class="task-row">
+            <input id="task" type="text" placeholder="e.g. Diagnose the checkout timeout" autocomplete="off" />
+            <button class="secondary" id="sample" type="button">Try sample</button>
+          </div>
           <label for="context">Paste context</label>
           <textarea id="context" rows="13" placeholder="Paste notes, logs, docs, or a transcript…"></textarea>
           <div class="input-footer">
@@ -41,9 +41,7 @@
         </div>
 
         <div class="results-panel panel" aria-live="polite">
-          <div class="panel-heading">
-            <div><span class="step">02</span><h2>Shape the working set</h2></div>
-          </div>
+          <div class="panel-heading"><div><span class="step">02</span><h2>Shape the working set</h2></div></div>
           <div class="empty-state" id="empty-state">
             <div class="empty-orbit" aria-hidden="true"><span></span></div>
             <h3>Your signal map will appear here.</h3>
@@ -52,6 +50,7 @@
           <div id="results" hidden></div>
         </div>
       </section>
+      <p class="method-note"><strong>How it works:</strong> transparent heuristics look for task terms, constraints, decisions, errors, repetition, and diagnostic noise. Recommendations are editable—judgment stays with you.</p>
     </main>
 
     <footer><span>Signal Sieve</span><span>Private by design · No account · No API</span></footer>
